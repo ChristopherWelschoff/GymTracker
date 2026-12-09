@@ -8,7 +8,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="de">
-      <body>{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <main className="mx-auto w-full max-w-md flex-1 px-6">{children}</main>
+      </body>
     </html>
   );
 }

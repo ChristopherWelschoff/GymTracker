@@ -1,7 +1,10 @@
+import Header from "@/components/Header";
+
 export default function Home() {
   return (
-    <main>
-      <h1>GymTracker</h1>
-    </main>
+    <>
+      <Header date={new Date()} text="Willkommen" />
+      
+    </>
   );
 }
