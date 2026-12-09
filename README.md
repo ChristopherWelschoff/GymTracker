@@ -1,0 +1,5 @@
+# GymTracker
+
+```
+npm run dev
+```
