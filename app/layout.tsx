@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "GymTracker",
@@ -10,6 +11,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="de">
       <body className="flex min-h-dvh flex-col">
         <main className="mx-auto w-full max-w-md flex-1 px-6">{children}</main>
+        <Navbar />
       </body>
     </html>
   );
