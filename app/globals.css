@@ -10,6 +10,7 @@
   --color-accent-foreground: #101115;
 }
 
+
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
