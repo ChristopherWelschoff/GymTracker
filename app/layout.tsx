@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-<<<<<<< Updated upstream
-=======
-import Navbar from "@/components/Navbar";
+
 import Header from "@/components/Header";
->>>>>>> Stashed changes
 
 export const metadata: Metadata = {
   title: "GymTracker",
