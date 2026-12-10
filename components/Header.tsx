@@ -10,7 +10,7 @@ export default function Header({ date, text }: HeaderProps) {
     month: "long",
   });
   return (
-    <header className="mt-6 px-6">
+    <header className="fixed top-0 z-10 mt-6 px-6">
       <p className="text-sm text-muted ">{formatDate}</p>
       <h1 className="text-4xl font-bold tracking-wide">{text}</h1>
     </header>
