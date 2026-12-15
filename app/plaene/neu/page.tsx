@@ -41,9 +41,21 @@ export default function NewPlans() {
         ) : (
           <ul className="flex-1 overflow-y-auto border border-border rounded-2xl divide-y divide-border">
             {exercises.map((exercise) => (
-              <li key={exercise.id} className="px-4 py-3">
-                <p className="text-lg font-semibold">{exercise.name}</p>
-                <p className="text-sm text-muted">{exercise.muscleGroup}</p>
+              <li
+                key={exercise.id}
+                className="flex justify-between items-center px-4 py-3"
+              >
+                <div>
+                  <p className="text-lg font-semibold">{exercise.name}</p>
+                  <p className="text-sm text-muted">{exercise.muscleGroup}</p>
+                </div>
+                <button
+                  type="button"
+                  aria-label={`${exercise.name} hinzufügen`}
+                  className="flex items-center justify-center size-8 rounded-full bg-accent text-accent-foreground active:scale-95"
+                >
+                  <Plus className="size-5" />
+                </button>
               </li>
             ))}
           </ul>
