@@ -1,34 +1,61 @@
+"use client";
 import Button from "@/components/Button";
 import Header from "@/components/Header";
 import { Dumbbell, Plus } from "lucide-react";
+import { useState } from "react";
+import { exercises } from "@/data/exercise";
 
 export default function NewPlans() {
+  const [newPlanTitle, setNewPlanTitle] = useState("");
+  const [isPickerOpen, setIsPickerOpen] = useState(false);
+
   return (
     <>
       <Header text="Plan erstellen" />
-      <div className="flex flex-1 flex-col mt-5">
+      <div className="flex flex-1 flex-col mt-5 min-h-0">
         <label htmlFor="planName" className="text-muted text-sm">
           Name des Plans
         </label>
         <input
+          onChange={(event) => setNewPlanTitle(event.target.value)}
+          value={newPlanTitle}
           required
-          placeholder="z.B. Push"
+          placeholder="z. B. Push"
           id="planName"
           className="bg-surface p-4 rounded-2xl mt-2 border border-border w-full placeholder:text-muted focus:outline-none focus:border-accent"
         />
-        <div className="flex  justify-between mt-5">
+
+        <div className="flex justify-between mt-5">
           <p className="text-lg font-semibold">Übungen</p>
           <p className="text-sm text-muted">0 hinzugefügt</p>
         </div>
-        <div className="flex flex-1 flex-col w-full items-center justify-center border border-border rounded-2xl border-dashed">
-          <Dumbbell className="text-muted size-9" />
-          <p className="font-semibold mt-3">Noch keine Übungen</p>
-          <p className="px-8 mt-1 text-center text-muted text-sm">
-            Füge Übungen hinzu, zum Beispiel Bankdrücken oder Kniebeugen.
-          </p>
-        </div>
+
+        {!isPickerOpen ? (
+          <div className="flex flex-1 flex-col w-full items-center justify-center border border-border rounded-2xl border-dashed">
+            <Dumbbell className="text-muted size-9" />
+            <p className="font-semibold mt-3">Noch keine Übungen</p>
+            <p className="px-8 mt-1 text-center text-muted text-sm">
+              Füge Übungen hinzu, zum Beispiel Bankdrücken oder Kniebeugen.
+            </p>
+          </div>
+        ) : (
+          <ul className="flex-1 overflow-y-auto border border-border rounded-2xl divide-y divide-border">
+            {exercises.map((exercise) => (
+              <li key={exercise.id} className="px-4 py-3">
+                <p className="text-lg font-semibold">{exercise.name}</p>
+                <p className="text-sm text-muted">{exercise.muscleGroup}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+
         <div className="flex flex-col my-4 gap-3 w-full">
-          <Button variant="secondary" icon={Plus} text="Übung hinzufügen" />
+          <Button
+            onClick={() => setIsPickerOpen(!isPickerOpen)}
+            variant="secondary"
+            icon={Plus}
+            text="Übung hinzufügen"
+          />
           <Button variant="primary" text="Plan speichern" />
         </div>
       </div>

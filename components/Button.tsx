@@ -6,6 +6,7 @@ type ButtonProps = {
   icon?: LucideIcon;
   href?: string;
   variant?: "primary" | "secondary";
+  onClick?: () => void;
 };
 
 const styleBase =
@@ -20,6 +21,7 @@ export default function Button({
   icon: Icon,
   href,
   variant = "primary",
+  onClick,
 }: ButtonProps) {
   if (href) {
     return (
@@ -30,7 +32,11 @@ export default function Button({
     );
   }
   return (
-    <button type="button" className={`${styleBase} ${variantStyles[variant]}`}>
+    <button
+      onClick={onClick}
+      type="button"
+      className={`${styleBase} ${variantStyles[variant]}`}
+    >
       {Icon && <Icon />}
       {text}
     </button>
