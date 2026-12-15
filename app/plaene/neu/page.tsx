@@ -1,23 +1,27 @@
 "use client";
 import Button from "@/components/Button";
 import Header from "@/components/Header";
-import { Dumbbell, Plus } from "lucide-react";
+import { Dumbbell, Plus, Check } from "lucide-react";
 import { useState } from "react";
 import { exercises } from "@/data/exercise";
 
 export default function NewPlans() {
   const [newPlanTitle, setNewPlanTitle] = useState("");
   const [isPickerOpen, setIsPickerOpen] = useState(false);
-  const [newExercise, setNewExercise] = useState<string[]>([]);
+  const [newExercises, setNewExercises] = useState<string[]>([]);
 
-  console.log(`Üungen: ${newExercise}`);
+  console.log(`Üungen: ${newExercises}`);
 
-  function handleAddExercise(id: string) {
-    if (newExercise.includes(id)) {
+  function toggleNewExercises(id: string) {
+    if (newExercises.includes(id)) {
+      const filteredExercises = newExercises.filter(
+        (exercise) => exercise !== id,
+      );
+      setNewExercises(filteredExercises);
       return;
     }
 
-    setNewExercise([...newExercise, id]);
+    setNewExercises([...newExercises, id]);
   }
 
   return (
@@ -38,7 +42,9 @@ export default function NewPlans() {
 
         <div className="flex justify-between mt-5">
           <p className="text-lg font-semibold">Übungen</p>
-          <p className="text-sm text-muted">0 hinzugefügt</p>
+          <p className="text-sm text-muted">
+            {`${newExercises.length} hinzugefügt`}{" "}
+          </p>
         </div>
 
         {!isPickerOpen ? (
@@ -51,25 +57,32 @@ export default function NewPlans() {
           </div>
         ) : (
           <ul className="flex-1 overflow-y-auto border border-border rounded-2xl divide-y divide-border">
-            {exercises.map((exercise) => (
-              <li
-                key={exercise.id}
-                className="flex justify-between items-center px-4 py-3"
-              >
-                <div>
-                  <p className="text-lg font-semibold">{exercise.name}</p>
-                  <p className="text-sm text-muted">{exercise.muscleGroup}</p>
-                </div>
-                <button
-                  onClick={() => handleAddExercise(exercise.id)}
-                  type="button"
-                  aria-label={`${exercise.name} hinzufügen`}
-                  className="flex items-center justify-center size-8 rounded-full bg-accent text-accent-foreground active:scale-95"
+            {exercises.map((exercise) => {
+              const isPicked = newExercises.includes(exercise.id);
+              return (
+                <li
+                  key={exercise.id}
+                  className="flex justify-between items-center px-4 py-3"
                 >
-                  <Plus className="size-5" />
-                </button>
-              </li>
-            ))}
+                  <div>
+                    <p className="text-lg font-semibold">{exercise.name}</p>
+                    <p className="text-sm text-muted">{exercise.muscleGroup}</p>
+                  </div>
+                  <button
+                    onClick={() => toggleNewExercises(exercise.id)}
+                    type="button"
+                    aria-label={`${exercise.name} hinzufügen`}
+                    className="flex items-center justify-center size-8 rounded-full bg-accent text-accent-foreground active:scale-95"
+                  >
+                    {isPicked ? (
+                      <Check className="size-5" />
+                    ) : (
+                      <Plus className="size-5" />
+                    )}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         )}
 
