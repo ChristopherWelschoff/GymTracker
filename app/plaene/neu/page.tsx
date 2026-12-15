@@ -8,6 +8,17 @@ import { exercises } from "@/data/exercise";
 export default function NewPlans() {
   const [newPlanTitle, setNewPlanTitle] = useState("");
   const [isPickerOpen, setIsPickerOpen] = useState(false);
+  const [newExercise, setNewExercise] = useState<string[]>([]);
+
+  console.log(`Üungen: ${newExercise}`);
+
+  function handleAddExercise(id: string) {
+    if (newExercise.includes(id)) {
+      return;
+    }
+
+    setNewExercise([...newExercise, id]);
+  }
 
   return (
     <>
@@ -50,6 +61,7 @@ export default function NewPlans() {
                   <p className="text-sm text-muted">{exercise.muscleGroup}</p>
                 </div>
                 <button
+                  onClick={() => handleAddExercise(exercise.id)}
                   type="button"
                   aria-label={`${exercise.name} hinzufügen`}
                   className="flex items-center justify-center size-8 rounded-full bg-accent text-accent-foreground active:scale-95"
