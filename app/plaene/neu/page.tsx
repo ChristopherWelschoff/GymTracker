@@ -3,7 +3,8 @@ import Button from "@/components/Button";
 import Header from "@/components/Header";
 import { Dumbbell, Plus, Check } from "lucide-react";
 import { useState } from "react";
-import { exercises } from "@/data/exercise";
+import { exercises, TrainingsPlan } from "@/types/exercise";
+import { savePlan } from "@/lib/storage";
 
 export default function NewPlans() {
   const [newPlanTitle, setNewPlanTitle] = useState("");
@@ -22,6 +23,17 @@ export default function NewPlans() {
     }
 
     setNewExercises([...newExercises, id]);
+  }
+
+  function handleSavePlan() {
+    const newPlan: TrainingsPlan = {
+      id: crypto.randomUUID(),
+      title: newPlanTitle,
+      exerciseIds: newExercises,
+      createdAt: new Date().toISOString(),
+    };
+
+    savePlan(newPlan);
   }
 
   return (
@@ -87,13 +99,26 @@ export default function NewPlans() {
         )}
 
         <div className="flex flex-col my-4 gap-3 w-full">
+          {!isPickerOpen ? (
+            <Button
+              onClick={() => setIsPickerOpen(!isPickerOpen)}
+              variant="secondary"
+              icon={Plus}
+              text="Übung hinzufügen"
+            />
+          ) : (
+            <Button
+              onClick={() => setIsPickerOpen(!isPickerOpen)}
+              variant="secondary"
+              text="Ausblenden"
+            />
+          )}
+
           <Button
-            onClick={() => setIsPickerOpen(!isPickerOpen)}
-            variant="secondary"
-            icon={Plus}
-            text="Übung hinzufügen"
+            onClick={handleSavePlan}
+            variant="primary"
+            text="Plan speichern"
           />
-          <Button variant="primary" text="Plan speichern" />
         </div>
       </div>
     </>

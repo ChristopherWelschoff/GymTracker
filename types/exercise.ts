@@ -16,3 +16,10 @@ export const exercises: Exercise[] = [
   { id: "cable-crossover", name: "Kabelzug Fliegende", muscleGroup: "Brust" },
   { id: "push-up", name: "Liegestütze", muscleGroup: "Brust" },
 ];
+
+export type TrainingsPlan = {
+  id: string;
+  title: string;
+  exerciseIds: string[];
+  createdAt: string;
+};
