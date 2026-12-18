@@ -5,8 +5,10 @@ import { Dumbbell, Plus, Check } from "lucide-react";
 import { useState } from "react";
 import { exercises, TrainingsPlan } from "@/types/exercise";
 import { savePlan } from "@/lib/storage";
+import { useRouter } from "next/navigation";
 
 export default function NewPlans() {
+  const router = useRouter();
   const [newPlanTitle, setNewPlanTitle] = useState("");
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [newExercises, setNewExercises] = useState<string[]>([]);
@@ -26,14 +28,18 @@ export default function NewPlans() {
   }
 
   function handleSavePlan() {
+    if (!newPlanTitle.trim() || newExercises.length === 0) {
+      return;
+    }
     const newPlan: TrainingsPlan = {
       id: crypto.randomUUID(),
-      title: newPlanTitle,
+      title: newPlanTitle.trim(),
       exerciseIds: newExercises,
       createdAt: new Date().toISOString(),
     };
 
     savePlan(newPlan);
+    router.push("/");
   }
 
   return (
@@ -101,6 +107,7 @@ export default function NewPlans() {
         <div className="flex flex-col my-4 gap-3 w-full">
           {!isPickerOpen ? (
             <Button
+              size="md"
               onClick={() => setIsPickerOpen(!isPickerOpen)}
               variant="secondary"
               icon={Plus}
@@ -108,6 +115,7 @@ export default function NewPlans() {
             />
           ) : (
             <Button
+              size="md"
               onClick={() => setIsPickerOpen(!isPickerOpen)}
               variant="secondary"
               text="Ausblenden"
@@ -115,6 +123,7 @@ export default function NewPlans() {
           )}
 
           <Button
+            size="md"
             onClick={handleSavePlan}
             variant="primary"
             text="Plan speichern"

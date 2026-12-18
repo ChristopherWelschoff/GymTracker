@@ -7,25 +7,32 @@ type ButtonProps = {
   href?: string;
   variant?: "primary" | "secondary";
   onClick?: () => void;
+  size: "sm" | "md";
 };
 
 const styleBase =
-  "flex w-full justify-center items-center rounded-2xl gap-2 text-xl p-5 font-bold tracking-wide ";
+  "flex w-full justify-center items-center rounded-2xl gap-2 font-bold tracking-wide ";
 
 const variantStyles = {
   primary: "bg-accent text-accent-foreground",
   secondary: "bg-surface text-accent border border-border",
 };
+
+const sizeStyles = { md: "p-5 text-xl", sm: "p-3 text-base" };
 export default function Button({
   text,
   icon: Icon,
   href,
   variant = "primary",
   onClick,
+  size = "md",
 }: ButtonProps) {
   if (href) {
     return (
-      <Link href={href} className={`${styleBase} ${variantStyles[variant]}`}>
+      <Link
+        href={href}
+        className={`${styleBase} ${sizeStyles[size]} ${variantStyles[variant]}`}
+      >
         {Icon && <Icon />}
         {text}
       </Link>
@@ -35,7 +42,7 @@ export default function Button({
     <button
       onClick={onClick}
       type="button"
-      className={`${styleBase} ${variantStyles[variant]}`}
+      className={`${styleBase} ${sizeStyles[size]} ${variantStyles[variant]}`}
     >
       {Icon && <Icon />}
       {text}
