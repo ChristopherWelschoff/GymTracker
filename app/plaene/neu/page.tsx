@@ -44,7 +44,7 @@ export default function NewPlans() {
 
   return (
     <>
-      <Header text="Plan erstellen" />
+      <Header date={new Date()} text="Plan erstellen" />
       <div className="flex flex-1 flex-col mt-5 min-h-0">
         <label htmlFor="planName" className="text-muted text-sm">
           Name des Plans

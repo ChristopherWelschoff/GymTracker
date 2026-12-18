@@ -6,7 +6,6 @@ import { TrainingsPlan } from "@/types/exercise";
 import { Dumbbell, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { exercises } from "@/types/exercise";
-import { join } from "path";
 
 export default function Home() {
   const [trainingsPlans, setTrainingPlans] = useState<TrainingsPlan[]>([]);
@@ -19,7 +18,7 @@ export default function Home() {
   if (trainingsPlans.length >= 1) {
     return (
       <>
-        <Header text="Willkommen" />
+        <Header date={new Date()} text="Willkommen" />
         <p className="my-4 text-muted text-sm">Deine Pläne</p>
         <div className="flex bg-surface flex-col border border-border rounded-2xl">
           <div className="p-4">
