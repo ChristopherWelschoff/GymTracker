@@ -28,11 +28,8 @@ export default function Home() {
                 plan.exerciseIds.includes(exercise.id),
               );
               return (
-                <>
-                  <div
-                    key={plan.id}
-                    className="flex items-center justify-between"
-                  >
+                <div key={plan.id}>
+                  <div className="flex items-center justify-between">
                     <p className="font-bold text-lg">{plan.title}</p>
                     <p className="text-muted text-sm">
                       {plan.exerciseIds.length} Übungen
@@ -44,7 +41,7 @@ export default function Home() {
                   <div className="my-3">
                     <Button size="sm" text="Training starten" />
                   </div>
-                </>
+                </div>
               );
             })}
           </div>
