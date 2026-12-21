@@ -11,11 +11,13 @@ export default function Home() {
           <Dumbbell className="text-accent size-12" />
         </div>
         <p className="text-2xl font-medium mt-5">Noch keine Pläne</p>
-        <p className="text-center text-muted text-l mt-2">
+        <p className="text-center text-muted text-lg mt-2">
           Erstelle deinen ersten Trainingsplan, zum Beispiel Push.Pull oder
           Beine. Danach kannst du direkt loslegen.
         </p>
-        <Button icon={Plus} text="Plan erstellen" />
+        <div className="w-full mt-6">
+          <Button href="/plaene/neu" icon={Plus} text="Plan erstellen" />
+        </div>
       </div>
     </>
   );
