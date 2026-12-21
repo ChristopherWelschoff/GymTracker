@@ -8,6 +8,7 @@ export function getPlans(): TrainingsPlan[] {
     return [];
   }
 
+  
   return JSON.parse(stored);
 }
 
