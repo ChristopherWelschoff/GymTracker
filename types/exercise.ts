@@ -23,3 +23,18 @@ export type TrainingsPlan = {
   exerciseIds: string[];
   createdAt: string;
 };
+
+export type Workout = {
+  id: string;
+  planId: string;
+  date: string;
+  exercises: WorkoutExercise[];
+};
+
+export type WorkoutExercise = {
+  exerciseId: string;
+  sets: {
+    reps: number;
+    weight: number;
+  }[];
+};

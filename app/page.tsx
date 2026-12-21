@@ -10,10 +10,9 @@ import { exercises } from "@/types/exercise";
 export default function Home() {
   const [trainingsPlans, setTrainingPlans] = useState<TrainingsPlan[]>([]);
   useEffect(() => {
-    //eslint-disable-next-line react-hooks/set-state-in-effect 
+    //eslint-disable-next-line react-hooks/set-state-in-effect
     setTrainingPlans(getPlans());
   }, []);
-  console.log(trainingsPlans);
 
   if (trainingsPlans.length >= 1) {
     return (
@@ -38,7 +37,11 @@ export default function Home() {
                     {planExercises.map((exercise) => exercise.name).join(" · ")}
                   </p>
                   <div className="my-3">
-                    <Button size="sm" text="Training starten" />
+                    <Button
+                      href={`/training/${plan.id}`}
+                      size="sm"
+                      text="Training starten"
+                    />
                   </div>
                 </div>
               );
