@@ -10,7 +10,7 @@ import { exercises } from "@/types/exercise";
 export default function Home() {
   const [trainingsPlans, setTrainingPlans] = useState<TrainingsPlan[]>([]);
   useEffect(() => {
-    //eslint-disable-next-line react-hooks/set-state-in-effect
+    //eslint-disable-next-line react-hooks/set-state-in-effect 
     setTrainingPlans(getPlans());
   }, []);
   console.log(trainingsPlans);
