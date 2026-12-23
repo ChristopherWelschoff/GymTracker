@@ -5,18 +5,17 @@ import { useEffect, useState } from "react";
 import { TrainingsPlan } from "@/types/exercise";
 import { exercises } from "@/types/exercise";
 import Button from "@/components/Button";
-import { Minus, Plus } from "lucide-react";
-import {} from "next/dist/server/web/spec-extension/adapters/request-cookies";
-import SetCounter from "@/components/SetCounter";
 import Counter from "@/components/SetCounter";
+import { useCounter } from "@/hooks/useCounter";
 
 export default function StartTraining() {
   const { planId } = useParams<{ planId: string }>();
   const [plan, setPlan] = useState<TrainingsPlan | undefined>();
-  const [reps, setReps] = useState<number>(1);
-  const [weight, setWeight] = useState<number>(10);
   const [isLoading, setIsLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
+
+  const weight = useCounter({ initial: 10, step: 2.5, min: 0 });
+  const reps = useCounter({ initial: 1, step: 1, min: 1 });
 
   useEffect(() => {
     const plans = getPlans();
@@ -56,8 +55,18 @@ export default function StartTraining() {
       </div>
       <div className="flex flex-col gap-5 rounded-2xl border-2 border-accent bg-surface p-4">
         <p className="font-semibold text-accent">Satz 1</p>
-        <Counter text="Gewicht in kg" counter={reps} />
-        <Counter text="Wiederh." counter={weight} />
+        <Counter
+          text="Gewicht in kg"
+          counter={weight.value}
+          increaseCounter={weight.increase}
+          descreaseCounter={weight.decrease}
+        />
+        <Counter
+          increaseCounter={reps.increase}
+          descreaseCounter={reps.decrease}
+          text="Wiederh."
+          counter={reps.value}
+        />
       </div>
 
       <div className="my-4 flex flex-col gap-3">
