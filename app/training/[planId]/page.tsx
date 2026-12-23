@@ -58,6 +58,9 @@ export default function StartTraining() {
   function nextExercise() {
     setCurrentIndex((prev) => prev + 1);
   }
+  function lastExercise() {
+    setCurrentIndex((prev) => prev - 1);
+  }
   return (
     <>
       <div className="flex min-h-0 flex-1 flex-col">
@@ -107,14 +110,24 @@ export default function StartTraining() {
 
         <div className="my-4 flex flex-col gap-3">
           <Button onClick={finishSet} size="sm" text="Satz abschließen" />
-          {currentIndex < plan.exerciseIds.length - 1 && (
-            <Button
-              text="Nächste übung"
-              variant="secondary"
-              size="sm"
-              onClick={nextExercise}
-            />
-          )}
+          <div className="flex gap-3">
+            {currentIndex > 0 && (
+              <Button
+                text="Vorherige Übung"
+                variant="secondary"
+                size="sm"
+                onClick={lastExercise}
+              />
+            )}
+            {currentIndex < plan.exerciseIds.length - 1 && (
+              <Button
+                text="Nächste Übung"
+                variant="secondary"
+                size="sm"
+                onClick={nextExercise}
+              />
+            )}
+          </div>
         </div>
       </div>
     </>
