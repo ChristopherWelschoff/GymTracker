@@ -33,8 +33,11 @@ export type Workout = {
 
 export type WorkoutExercise = {
   exerciseId: string;
-  sets: {
-    reps: number;
-    weight: number;
-  }[];
+  sets: SetEntry[];
+};
+
+export type SetEntry = {
+  id: string;
+  reps: number;
+  weight: number;
 };
