@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 import { SetEntry, TrainingsPlan } from "@/types/exercise";
 import { exercises } from "@/types/exercise";
 import Button from "@/components/Button";
-import Counter from "@/components/SetCounter";
 import { useCounter } from "@/hooks/useCounter";
-import { Check, Trash2 } from "lucide-react";
+import Counter from "@/components/SetCounter";
+import SetRow from "@/components/SetRow";
 
 export default function StartTraining() {
   const { planId } = useParams<{ planId: string }>();
@@ -16,6 +16,7 @@ export default function StartTraining() {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const weight = useCounter({ initial: 10, step: 2.5, min: 0 });
   const reps = useCounter({ initial: 1, step: 1, min: 1 });
+
   const [finishedSets, setFinishedSets] = useState<Record<string, SetEntry[]>>(
     {},
   );
@@ -59,9 +60,9 @@ export default function StartTraining() {
   function deleteSet(setId: string) {
     setFinishedSets((prev) => {
       const oldSets = prev[currentId] ?? [];
-      const reaminingSets = oldSets.filter((set) => set.id !== setId);
+      const remainingSets = oldSets.filter((set) => set.id !== setId);
 
-      return { ...prev, [currentId]: reaminingSets };
+      return { ...prev, [currentId]: remainingSets };
     });
   }
 
@@ -86,28 +87,7 @@ export default function StartTraining() {
       </div>
 
       <div className="mt-6 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
-        {currentSets.map((set, index) => (
-          <div
-            key={set.id}
-            className="flex items-center justify-between rounded-2xl bg-surface p-4"
-          >
-            <p className="text-muted">Satz {index + 1}</p>
-            <p className="text-lg font-semibold">
-              {set.weight} kg × {set.reps}
-            </p>
-            <div className="flex items-center gap-3">
-              <Check className="text-accent" />
-              <button
-                type="button"
-                aria-label={`Satz ${index + 1} löschen`}
-                onClick={() => deleteSet(set.id)}
-                className="flex size-9 items-center justify-center rounded-lg text-muted active:scale-95"
-              >
-                <Trash2 className="size-5" />
-              </button>
-            </div>
-          </div>
-        ))}
+        <SetRow sets={currentSets} onDelete={deleteSet} />
 
         <div className="flex flex-col gap-5 rounded-2xl border-2 border-accent bg-surface p-4">
           <p className="font-semibold text-accent">
