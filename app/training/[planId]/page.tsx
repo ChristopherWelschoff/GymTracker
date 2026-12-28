@@ -1,5 +1,5 @@
 "use client";
-import { getPlans, saveWorkout } from "@/lib/storage";
+import { getPlans, saveWorkout, getWorkouts } from "@/lib/storage";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SetEntry, TrainingsPlan, Workout } from "@/types/exercise";
@@ -13,21 +13,24 @@ export default function StartTraining() {
   const { planId } = useParams<{ planId: string }>();
   const [plan, setPlan] = useState<TrainingsPlan | undefined>();
   const [isLoading, setIsLoading] = useState(true);
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [currentExerciseIndex, setCurrentExerciseIndex] = useState<number>(0);
   const weight = useCounter({ initial: 10, step: 2.5, min: 0 });
   const reps = useCounter({ initial: 1, step: 1, min: 1 });
   const router = useRouter();
+  const [workouts, setWorkouts] = useState<Workout[]>([]);
 
   const [finishedSets, setFinishedSets] = useState<Record<string, SetEntry[]>>(
     {},
   );
 
   useEffect(() => {
-    const plans = getPlans();
+    const savedPlans = getPlans();
+    const savedWorkouts = getWorkouts();
 
-    const foundPlan = plans.find(({ id }) => id === planId);
+    const foundPlan = savedPlans.find(({ id }) => id === planId);
     //eslint-disable-next-line react-hooks/set-state-in-effect
     setPlan(foundPlan);
+    setWorkouts(savedWorkouts);
     setIsLoading(false);
   }, [planId]);
 
@@ -39,9 +42,16 @@ export default function StartTraining() {
     return <p>No plan found</p>;
   }
 
-  const currentId = plan.exerciseIds[currentIndex];
-  const currentExercise = exercises.find(({ id }) => id === currentId);
-  const currentSets = finishedSets[currentId] ?? [];
+  const currentExerciseId = plan.exerciseIds[currentExerciseIndex];
+
+  const lastWorkout = workouts.findLast((workout) => workout.planId === planId);
+  const lastSets =
+    lastWorkout?.exercises.find(
+      (entry) => entry.exerciseId === currentExerciseId,
+    )?.sets ?? [];
+
+  const currentExercise = exercises.find(({ id }) => id === currentExerciseId);
+  const currentSets = finishedSets[currentExerciseId] ?? [];
 
   function finishSet() {
     const newSet = {
@@ -51,30 +61,30 @@ export default function StartTraining() {
     };
 
     setFinishedSets((prev) => {
-      const oldSets = prev[currentId] ?? [];
+      const oldSets = prev[currentExerciseId] ?? [];
       const updatedSets = [...oldSets, newSet];
 
-      return { ...prev, [currentId]: updatedSets };
+      return { ...prev, [currentExerciseId]: updatedSets };
     });
   }
 
   function deleteSet(setId: string) {
     setFinishedSets((prev) => {
-      const oldSets = prev[currentId] ?? [];
+      const oldSets = prev[currentExerciseId] ?? [];
       const remainingSets = oldSets.filter((set) => set.id !== setId);
 
-      return { ...prev, [currentId]: remainingSets };
+      return { ...prev, [currentExerciseId]: remainingSets };
     });
   }
 
   function nextExercise() {
-    setCurrentIndex((prev) => prev + 1);
+    setCurrentExerciseIndex((prev) => prev + 1);
     weight.reset();
     reps.reset();
   }
 
   function previousExercise() {
-    setCurrentIndex((prev) => prev - 1);
+    setCurrentExerciseIndex((prev) => prev - 1);
     weight.reset();
     reps.reset();
   }
@@ -107,11 +117,31 @@ export default function StartTraining() {
           <h1 className="text-3xl font-bold">{currentExercise?.name}</h1>
         </div>
         <p className="text-sm text-muted">
-          Übung {currentIndex + 1} von {plan.exerciseIds.length}
+          Übung {currentExerciseIndex + 1} von {plan.exerciseIds.length}
         </p>
       </div>
 
       <div className="mt-6 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
+        {lastSets.length > 0 && (
+          <div className="mt-3 rounded-2xl border border-border p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+              Letztes Mal
+            </p>
+            <div className="mt-2 divide-y divide-border">
+              {lastSets.map((set, index) => (
+                <div
+                  key={set.id}
+                  className="flex items-center justify-between py-2 text-sm"
+                >
+                  <span className="text-muted">Satz {index + 1}</span>
+                  <span className="font-semibold tabular-nums">
+                    {set.reps} × {set.weight} kg
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
         <SetRow sets={currentSets} onDelete={deleteSet} />
 
         <div className="flex flex-col gap-5 rounded-2xl border-2 border-accent bg-surface p-4">
@@ -136,7 +166,7 @@ export default function StartTraining() {
       <div className="my-4 flex flex-col gap-3">
         <Button onClick={finishSet} size="sm" text="Satz abschließen" />
         <div className="flex gap-3">
-          {currentIndex > 0 && (
+          {currentExerciseIndex > 0 && (
             <Button
               text="Vorherige Übung"
               variant="secondary"
@@ -144,7 +174,7 @@ export default function StartTraining() {
               onClick={previousExercise}
             />
           )}
-          {currentIndex < plan.exerciseIds.length - 1 && (
+          {currentExerciseIndex < plan.exerciseIds.length - 1 && (
             <Button
               text="Nächste Übung"
               variant="secondary"
@@ -153,7 +183,7 @@ export default function StartTraining() {
             />
           )}
         </div>
-        {currentIndex === plan.exerciseIds.length - 1 && (
+        {currentExerciseIndex === plan.exerciseIds.length - 1 && (
           <div className="my-5">
             <Button
               variant="outline"
