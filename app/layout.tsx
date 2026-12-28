@@ -1,9 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "GymTracker",
+  appleWebApp: {
+    capable: true,
+    title: "GymTracker",
+    statusBarStyle: "black",
+  },
+};
+export const viewport: Viewport = {
+  themeColor: "#101115",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
