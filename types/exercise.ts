@@ -16,6 +16,17 @@ export const exercises: Exercise[] = [
   { id: "dips", name: "Dips", muscleGroup: "Brust" },
   { id: "cable-crossover", name: "Kabelzug Fliegende", muscleGroup: "Brust" },
   { id: "push-up", name: "Liegestütze", muscleGroup: "Brust" },
+  {
+    id: "machine-chest-press",
+    name: "Bankdrücken Maschine",
+    muscleGroup: "Brust",
+  },
+  {
+    id: "incline-machine-chest-press",
+    name: "Schrägbankdrücken Maschine",
+    muscleGroup: "Brust",
+  },
+  { id: "butterfly", name: "Butterfly", muscleGroup: "Brust" },
 
   // Rücken
   { id: "pull-up", name: "Klimmzüge", muscleGroup: "Rücken" },
@@ -25,6 +36,8 @@ export const exercises: Exercise[] = [
   { id: "dumbbell-row", name: "Kurzhantelrudern", muscleGroup: "Rücken" },
   { id: "deadlift", name: "Kreuzheben", muscleGroup: "Rücken" },
   { id: "face-pull", name: "Face Pulls", muscleGroup: "Rücken" },
+  { id: "wide-lat-pulldown", name: "Latzug breit", muscleGroup: "Rücken" },
+  { id: "close-lat-pulldown", name: "Latzug eng", muscleGroup: "Rücken" },
 
   // Schultern
   { id: "overhead-press", name: "Schulterdrücken", muscleGroup: "Schultern" },
@@ -35,7 +48,11 @@ export const exercises: Exercise[] = [
   },
   { id: "lateral-raise", name: "Seitheben", muscleGroup: "Schultern" },
   { id: "front-raise", name: "Frontheben", muscleGroup: "Schultern" },
-  { id: "reverse-fly", name: "Reverse Fly", muscleGroup: "Schultern" },
+  {
+    id: "reverse-butterfly",
+    name: "Reverse Butterfly",
+    muscleGroup: "Schultern",
+  },
 
   // Bizeps
   { id: "barbell-curl", name: "Langhantel-Curls", muscleGroup: "Bizeps" },
