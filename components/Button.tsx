@@ -5,7 +5,7 @@ type ButtonProps = {
   text: string;
   icon?: LucideIcon;
   href?: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "outline";
   onClick?: () => void;
   size: "sm" | "md";
 };
@@ -16,6 +16,7 @@ const styleBase =
 const variantStyles = {
   primary: "bg-accent text-accent-foreground",
   secondary: "bg-surface text-accent border border-border",
+  outline: "border-2 border-accent bg-transparent text-accent",
 };
 
 const sizeStyles = { md: "p-5 text-xl", sm: "p-3 text-base" };

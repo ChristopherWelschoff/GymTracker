@@ -13,7 +13,7 @@ export default function NewPlans() {
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [newExercises, setNewExercises] = useState<string[]>([]);
 
-  console.log(`Üungen: ${newExercises}`);
+  
 
   function toggleNewExercises(id: string) {
     if (newExercises.includes(id)) {

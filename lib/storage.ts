@@ -1,5 +1,6 @@
-import { TrainingsPlan } from "@/types/exercise";
+import { TrainingsPlan, Workout } from "@/types/exercise";
 const STORAGE_KEY = "plans";
+const WORKOUT_KEY = "workouts";
 
 export function getPlans(): TrainingsPlan[] {
   const stored = localStorage.getItem(STORAGE_KEY);
@@ -8,10 +9,25 @@ export function getPlans(): TrainingsPlan[] {
     return [];
   }
 
-  
   return JSON.parse(stored);
 }
 
 export function savePlan(newPlan: TrainingsPlan) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...getPlans(), newPlan]));
+}
+
+export function getWorkouts(): Workout[] {
+  const stored = localStorage.getItem(WORKOUT_KEY);
+
+  if (!stored) {
+    return [];
+  }
+  return JSON.parse(stored);
+}
+
+export function saveWorkout(newWorkout: Workout) {
+  localStorage.setItem(
+    WORKOUT_KEY,
+    JSON.stringify([...getWorkouts(), newWorkout]),
+  );
 }
