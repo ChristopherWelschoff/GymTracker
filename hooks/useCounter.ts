@@ -17,5 +17,9 @@ export function useCounter({ initial, step, min }: UseCounterOptions) {
     setValue((prev) => Math.max(min, prev - step));
   }
 
-  return { value, increase, decrease };
+  function reset() {
+    setValue(initial);
+  }
+
+  return { value, increase, decrease, reset };
 }

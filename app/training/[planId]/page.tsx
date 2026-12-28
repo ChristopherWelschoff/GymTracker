@@ -1,8 +1,8 @@
 "use client";
-import { getPlans } from "@/lib/storage";
-import { useParams } from "next/navigation";
+import { getPlans, saveWorkout } from "@/lib/storage";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { SetEntry, TrainingsPlan } from "@/types/exercise";
+import { SetEntry, TrainingsPlan, Workout } from "@/types/exercise";
 import { exercises } from "@/types/exercise";
 import Button from "@/components/Button";
 import { useCounter } from "@/hooks/useCounter";
@@ -16,6 +16,7 @@ export default function StartTraining() {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const weight = useCounter({ initial: 10, step: 2.5, min: 0 });
   const reps = useCounter({ initial: 1, step: 1, min: 1 });
+  const router = useRouter();
 
   const [finishedSets, setFinishedSets] = useState<Record<string, SetEntry[]>>(
     {},
@@ -68,12 +69,36 @@ export default function StartTraining() {
 
   function nextExercise() {
     setCurrentIndex((prev) => prev + 1);
+    weight.reset();
+    reps.reset();
   }
 
   function previousExercise() {
     setCurrentIndex((prev) => prev - 1);
+    weight.reset();
+    reps.reset();
   }
 
+  const workoutExercises = plan.exerciseIds
+    .map((exerciseId) => ({
+      exerciseId: exerciseId,
+      sets: finishedSets[exerciseId] ?? [],
+    }))
+    .filter((exercise) => exercise.sets.length > 0);
+
+  function finishWorkout() {
+    if (workoutExercises.length === 0) {
+      return;
+    }
+    const workout: Workout = {
+      id: crypto.randomUUID(),
+      planId: planId,
+      date: new Date().toISOString(),
+      exercises: workoutExercises,
+    };
+    saveWorkout(workout);
+    router.push("/");
+  }
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-start justify-between pt-6">
@@ -128,6 +153,16 @@ export default function StartTraining() {
             />
           )}
         </div>
+        {currentIndex === plan.exerciseIds.length - 1 && (
+          <div className="my-5">
+            <Button
+              variant="outline"
+              size="sm"
+              text="Training beenden"
+              onClick={finishWorkout}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
