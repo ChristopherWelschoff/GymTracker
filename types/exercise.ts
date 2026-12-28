@@ -5,6 +5,18 @@ export type Exercise = {
 };
 
 export const exercises: Exercise[] = [
+  // Brust
+  { id: "bench-press", name: "Bankdrücken", muscleGroup: "Brust" },
+  {
+    id: "incline-bench-press",
+    name: "Schrägbankdrücken",
+    muscleGroup: "Brust",
+  },
+  { id: "dumbbell-fly", name: "Fliegende", muscleGroup: "Brust" },
+  { id: "dips", name: "Dips", muscleGroup: "Brust" },
+  { id: "cable-crossover", name: "Kabelzug Fliegende", muscleGroup: "Brust" },
+  { id: "push-up", name: "Liegestütze", muscleGroup: "Brust" },
+
   // Rücken
   { id: "pull-up", name: "Klimmzüge", muscleGroup: "Rücken" },
   { id: "lat-pulldown", name: "Latzug", muscleGroup: "Rücken" },
