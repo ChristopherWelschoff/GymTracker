@@ -38,6 +38,7 @@ export const exercises: Exercise[] = [
   { id: "face-pull", name: "Face Pulls", muscleGroup: "Rücken" },
   { id: "wide-lat-pulldown", name: "Latzug breit", muscleGroup: "Rücken" },
   { id: "close-lat-pulldown", name: "Latzug eng", muscleGroup: "Rücken" },
+  { id: "machine-rows", name: "Rudern Maschine", muscleGroup: "Rücken" },
 
   // Schultern
   { id: "overhead-press", name: "Schulterdrücken", muscleGroup: "Schultern" },
