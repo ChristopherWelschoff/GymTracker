@@ -92,6 +92,8 @@ export const exercises: Exercise[] = [
   { id: "leg-curl", name: "Beinbeuger", muscleGroup: "Beine" },
   { id: "calf-raise", name: "Wadenheben", muscleGroup: "Beine" },
   { id: "hip-thrust", name: "Hip Thrust", muscleGroup: "Beine" },
+  { id: "adductor-machine", name: "Adduktor Maschine", muscleGroup: "Beine" },
+  { id: "abductor-machine", name: "Abduktor Maschine", muscleGroup: "Beine" },
 
   // Bauch
   { id: "crunch", name: "Crunches", muscleGroup: "Bauch" },
