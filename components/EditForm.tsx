@@ -1,4 +1,4 @@
-import { X, Trash2 } from "lucide-react";
+import { X, Trash2, Plus } from "lucide-react";
 import Button from "@/components/Button";
 import Header from "./Header";
 import { exercises, TrainingsPlan } from "@/types/exercise";
@@ -13,20 +13,32 @@ export default function EditForm({ plan }: EditFormProps) {
   const [title, setTitle] = useState(plan.title);
   const [exerciseIds, setExerciseIds] = useState(plan.exerciseIds);
   const router = useRouter();
+  const [isPickerOpen, setIsPickerOpen] = useState(false);
 
-  function removeExercise(exerciseId: string) {
+  function handleRemoveExercise(exerciseId: string) {
     const newExerciseList = exerciseIds.filter((id) => id !== exerciseId);
     setExerciseIds(newExerciseList);
+  }
+  function handleAddExercise(exerciseId: string) {
+    setExerciseIds([...exerciseIds, exerciseId]);
   }
 
   const currentExercises = exerciseIds
     .map((id) => exercises.find((exercise) => exercise.id === id))
     .filter((exercise) => exercise !== undefined);
 
+  const availableExercises = exercises.filter(
+    (exercise) => !exerciseIds.includes(exercise.id),
+  );
+
   function handleSave() {
     const newPlan = { ...plan, title, exerciseIds };
     updatePlan(newPlan);
     router.push("/");
+  }
+
+  function togglePicker() {
+    setIsPickerOpen(!isPickerOpen);
   }
 
   return (
@@ -69,7 +81,7 @@ export default function EditForm({ plan }: EditFormProps) {
                   <p className="text-sm text-muted">{exercise?.muscleGroup}</p>
                 </div>
                 <button
-                  onClick={() => removeExercise(exercise?.id)}
+                  onClick={() => handleRemoveExercise(exercise?.id)}
                   type="button"
                   aria-label={`${exercise?.name} entfernen`}
                   className="flex size-11 shrink-0 items-center justify-center rounded-xl text-muted active:scale-95"
@@ -79,8 +91,52 @@ export default function EditForm({ plan }: EditFormProps) {
               </li>
             ))}
           </ul>
-
-          <Button size="sm" variant="outline" text="Übung hinzufügen" />
+          {isPickerOpen && (
+            <div className="flex flex-col gap-3 rounded-2xl border border-border p-3">
+              <div className="flex items-center justify-between pl-1">
+                <h3 className="text-sm font-semibold">Übung hinzufügen</h3>
+                <button
+                  onClick={togglePicker}
+                  type="button"
+                  aria-label="Auswahl schließen"
+                  className="flex size-11 items-center justify-center rounded-xl text-muted active:scale-95"
+                >
+                  <X className="size-5" />
+                </button>
+              </div>
+              <ul className="flex flex-col gap-2">
+                {availableExercises.map((exercise) => (
+                  <li
+                    key={exercise.id}
+                    className="flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-surface py-1.5 pr-1.5 pl-4"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold">{exercise.name}</p>
+                      <p className="text-sm text-muted">
+                        {exercise.muscleGroup}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => handleAddExercise(exercise.id)}
+                      type="button"
+                      aria-label={`${exercise.name} hinzufügen`}
+                      className="flex size-11 shrink-0 items-center justify-center rounded-xl text-accent active:scale-95"
+                    >
+                      <Plus className="size-5" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {!isPickerOpen && (
+            <Button
+              onClick={togglePicker}
+              size="sm"
+              variant="outline"
+              text="Übung hinzufügen"
+            />
+          )}
         </div>
       </div>
 
