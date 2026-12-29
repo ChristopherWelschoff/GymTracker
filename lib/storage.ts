@@ -39,3 +39,10 @@ export function updatePlan(newPlan: TrainingsPlan) {
   );
   localStorage.setItem(STORAGE_KEY, JSON.stringify(updatetPlan));
 }
+
+export function deletePlan(planId: string) {
+  const plans = getPlans();
+  const newPlans = plans.filter((plan) => plan.id !== planId);
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(newPlans));
+}

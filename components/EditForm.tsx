@@ -3,7 +3,7 @@ import Button from "@/components/Button";
 import Header from "./Header";
 import { exercises, TrainingsPlan } from "@/types/exercise";
 import { useState } from "react";
-import { updatePlan } from "@/lib/storage";
+import { deletePlan, updatePlan } from "@/lib/storage";
 import { useRouter } from "next/navigation";
 
 type EditFormProps = {
@@ -23,14 +23,6 @@ export default function EditForm({ plan }: EditFormProps) {
     setExerciseIds([...exerciseIds, exerciseId]);
   }
 
-  const currentExercises = exerciseIds
-    .map((id) => exercises.find((exercise) => exercise.id === id))
-    .filter((exercise) => exercise !== undefined);
-
-  const availableExercises = exercises.filter(
-    (exercise) => !exerciseIds.includes(exercise.id),
-  );
-
   function handleSave() {
     const newPlan = { ...plan, title, exerciseIds };
     updatePlan(newPlan);
@@ -40,6 +32,19 @@ export default function EditForm({ plan }: EditFormProps) {
   function togglePicker() {
     setIsPickerOpen(!isPickerOpen);
   }
+
+  function handleDeletePlan(planId: string) {
+    deletePlan(planId);
+    router.push("/");
+  }
+
+  const currentExercises = exerciseIds
+    .map((id) => exercises.find((exercise) => exercise.id === id))
+    .filter((exercise) => exercise !== undefined);
+
+  const availableExercises = exercises.filter(
+    (exercise) => !exerciseIds.includes(exercise.id),
+  );
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -143,6 +148,7 @@ export default function EditForm({ plan }: EditFormProps) {
       <div className="my-4 flex flex-col gap-3">
         <Button onClick={handleSave} size="sm" text="Speichern" />
         <button
+          onClick={() => handleDeletePlan(plan.id)}
           type="button"
           className="flex h-12 items-center justify-center gap-2 rounded-2xl border border-red-400/40 font-semibold text-red-400 active:scale-95"
         >
