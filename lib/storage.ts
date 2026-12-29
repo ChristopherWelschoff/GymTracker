@@ -31,3 +31,11 @@ export function saveWorkout(newWorkout: Workout) {
     JSON.stringify([...getWorkouts(), newWorkout]),
   );
 }
+
+export function updatePlan(newPlan: TrainingsPlan) {
+  const plans = getPlans();
+  const updatetPlan = plans.map((plan) =>
+    plan.id === newPlan.id ? newPlan : plan,
+  );
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(updatetPlan));
+}

@@ -1,9 +1,20 @@
 "use client";
-import Header from "@/components/Header";
+
+import { usePlan } from "@/hooks/usePlans";
 import { useParams } from "next/navigation";
+import EditForm from "@/components/EditForm";
 
 export default function EditPlan() {
-  const { planId } = useParams();
+  const { planId } = useParams<{ planId: string }>();
+  const { plan, isLoading } = usePlan(planId);
 
-  return <Header date={new Date()} text="Plan editieren" />;
+  if (isLoading) {
+    return null;
+  }
+
+  if (!plan) {
+    return <p>No plan found</p>;
+  }
+
+  return <EditForm plan={plan} />;
 }
