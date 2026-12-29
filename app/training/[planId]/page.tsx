@@ -1,38 +1,27 @@
 "use client";
-import { getPlans, saveWorkout, getWorkouts } from "@/lib/storage";
+import { saveWorkout } from "@/lib/storage";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { SetEntry, TrainingsPlan, Workout } from "@/types/exercise";
+import { useState } from "react";
+import { SetEntry, Workout } from "@/types/exercise";
 import { exercises } from "@/types/exercise";
 import Button from "@/components/Button";
 import { useCounter } from "@/hooks/useCounter";
 import Counter from "@/components/SetCounter";
 import SetRow from "@/components/SetRow";
+import { usePlan } from "@/hooks/usePlans";
+import { useWorkouts } from "@/hooks/useWorkouts";
 
 export default function StartTraining() {
   const { planId } = useParams<{ planId: string }>();
-  const [plan, setPlan] = useState<TrainingsPlan | undefined>();
-  const [isLoading, setIsLoading] = useState(true);
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState<number>(0);
   const weight = useCounter({ initial: 10, step: 2.5, min: 0 });
   const reps = useCounter({ initial: 1, step: 1, min: 1 });
   const router = useRouter();
-  const [workouts, setWorkouts] = useState<Workout[]>([]);
-
   const [finishedSets, setFinishedSets] = useState<Record<string, SetEntry[]>>(
     {},
   );
-
-  useEffect(() => {
-    const savedPlans = getPlans();
-    const savedWorkouts = getWorkouts();
-
-    const foundPlan = savedPlans.find(({ id }) => id === planId);
-    //eslint-disable-next-line react-hooks/set-state-in-effect
-    setPlan(foundPlan);
-    setWorkouts(savedWorkouts);
-    setIsLoading(false);
-  }, [planId]);
+  const { plan, isLoading } = usePlan(planId);
+  const { workouts } = useWorkouts();
 
   if (isLoading) {
     return null;

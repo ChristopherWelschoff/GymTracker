@@ -31,3 +31,18 @@ export function saveWorkout(newWorkout: Workout) {
     JSON.stringify([...getWorkouts(), newWorkout]),
   );
 }
+
+export function updatePlan(newPlan: TrainingsPlan) {
+  const plans = getPlans();
+  const updatetPlan = plans.map((plan) =>
+    plan.id === newPlan.id ? newPlan : plan,
+  );
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(updatetPlan));
+}
+
+export function deletePlan(planId: string) {
+  const plans = getPlans();
+  const newPlans = plans.filter((plan) => plan.id !== planId);
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(newPlans));
+}
