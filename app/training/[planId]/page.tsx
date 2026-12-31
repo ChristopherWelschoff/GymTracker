@@ -17,9 +17,9 @@ export default function StartTraining() {
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState<number>(0);
   const weight = useCounter({ initial: 10, step: 2.5, min: 0 });
   const reps = useCounter({ initial: 1, step: 1, min: 1 });
-  const [finishedSets, setFinishedSets] = useState<Record<string, SetEntry[]>>(
-    {},
-  );
+  const [finishedSets, setFinishedSets] = useState<{
+    [key: string]: SetEntry[];
+  }>({});
   const { plan, isLoading } = usePlan(planId);
   const { workouts } = useWorkouts();
   const router = useRouter();
