@@ -1,6 +1,6 @@
 type HeaderProps = {
   date?: Date;
-  text: string;
+  text?: string;
 };
 
 export default function Header({ date, text }: HeaderProps) {
