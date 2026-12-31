@@ -10,6 +10,7 @@ import Counter from "@/components/SetCounter";
 import SetRow from "@/components/SetRow";
 import { usePlan } from "@/hooks/usePlans";
 import { useWorkouts } from "@/hooks/useWorkouts";
+import LastSets from "@/components/LastSets";
 
 export default function StartTraining() {
   const { planId } = useParams<{ planId: string }>();
@@ -111,26 +112,7 @@ export default function StartTraining() {
       </div>
 
       <div className="mt-6 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
-        {lastSets.length > 0 && (
-          <div className="mt-3 rounded-2xl border border-border p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-              Letztes Mal
-            </p>
-            <div className="mt-2 divide-y divide-border">
-              {lastSets.map((set, index) => (
-                <div
-                  key={set.id}
-                  className="flex items-center justify-between py-2 text-sm"
-                >
-                  <span className="text-muted">Satz {index + 1}</span>
-                  <span className="font-semibold tabular-nums">
-                    {set.reps} × {set.weight} kg
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        <LastSets lastSets={lastSets} />
         <SetRow sets={currentSets} onDelete={deleteSet} />
 
         <div className="flex flex-col gap-5 rounded-2xl border-2 border-accent bg-surface p-4">
