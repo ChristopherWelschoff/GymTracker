@@ -34,7 +34,11 @@ export default function StartTraining() {
 
   const currentExerciseId = plan.exerciseIds[currentExerciseIndex];
 
-  const lastWorkout = workouts.findLast((workout) => workout.planId === planId);
+  const lastWorkout = workouts.findLast(
+    (workout) =>
+      workout.planId === planId &&
+      workout.exercises.some((entry) => entry.exerciseId === currentExerciseId),
+  );
   const lastSets =
     lastWorkout?.exercises.find(
       (entry) => entry.exerciseId === currentExerciseId,
