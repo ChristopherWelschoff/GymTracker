@@ -1,6 +1,6 @@
 "use client";
 import { useParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SetEntry, exercises, Workout } from "@/types/exercise";
 import { useCounter } from "@/hooks/useCounter";
 import SetRow from "@/components/SetRow";
@@ -10,19 +10,25 @@ import LastSets from "@/components/LastSets";
 import SetEntryCard from "@/components/SetEntryCard";
 import TrainingsActions from "@/components/TrainingsActions";
 import Header from "@/components/Header";
-import { saveWorkout } from "@/lib/storage";
+import { clearDraft, getDraft, saveDraft, saveWorkout } from "@/lib/storage";
 
 export default function StartTraining() {
   const { planId } = useParams<{ planId: string }>();
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState<number>(0);
   const weight = useCounter({ initial: 10, step: 2.5, min: 0 });
   const reps = useCounter({ initial: 1, step: 1, min: 1 });
-  const [finishedSets, setFinishedSets] = useState<Record<string, SetEntry[]>>(
-    {},
-  );
+  const [finishedSets, setFinishedSets] = useState<{
+    [key: string]: SetEntry[];
+  }>({});
   const { plan, isLoading } = usePlan(planId);
   const { workouts } = useWorkouts();
   const router = useRouter();
+
+  useEffect(() => {
+    const draftPlan = getDraft(planId);
+    //eslint-disable-next-line react-hooks/set-state-in-effect
+    setFinishedSets(draftPlan);
+  }, [planId]);
 
   if (isLoading) {
     return null;
@@ -54,21 +60,20 @@ export default function StartTraining() {
       reps: reps.value,
     };
 
-    setFinishedSets((prev) => {
-      const oldSets = prev[currentExerciseId] ?? [];
-      const updatedSets = [...oldSets, newSet];
+    const updatedSets = {
+      ...finishedSets,
+      [currentExerciseId]: [...currentSets, newSet],
+    };
 
-      return { ...prev, [currentExerciseId]: updatedSets };
-    });
+    setFinishedSets(updatedSets);
+    saveDraft(planId, updatedSets);
   }
 
   function handleDeleteSet(setId: string) {
-    setFinishedSets((prev) => {
-      const oldSets = prev[currentExerciseId] ?? [];
-      const remainingSets = oldSets.filter((set) => set.id !== setId);
-
-      return { ...prev, [currentExerciseId]: remainingSets };
-    });
+    const remainingSets = currentSets.filter((set) => set.id !== setId);
+    const updatedSets = { ...finishedSets, [currentExerciseId]: remainingSets };
+    setFinishedSets(updatedSets);
+    saveDraft(planId, updatedSets);
   }
 
   function handleNextExercise() {
@@ -101,6 +106,7 @@ export default function StartTraining() {
       exercises: workoutExercises,
     };
     saveWorkout(workout);
+    clearDraft(planId);
     router.push("/");
   }
 
