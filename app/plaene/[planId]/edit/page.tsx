@@ -1,6 +1,6 @@
 "use client";
 
-import { usePlan } from "@/hooks/usePlans";
+import { usePlan } from "@/hooks/usePlan";
 import { useParams } from "next/navigation";
 import EditForm from "@/components/EditForm";
 

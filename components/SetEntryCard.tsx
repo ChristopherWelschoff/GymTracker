@@ -1,5 +1,5 @@
 import { SetEntry } from "@/types/exercise";
-import Counter from "./SetCounter";
+import SetCounter from "./SetCounter";
 import { useCounter } from "@/hooks/useCounter";
 
 type SetEntryCardProps = {
@@ -16,17 +16,17 @@ export default function SetEntryCard({
   return (
     <div className="flex flex-col gap-5 rounded-2xl border-2 border-accent bg-surface p-4">
       <p className="font-semibold text-accent">Satz {currentSets.length + 1}</p>
-      <Counter
+      <SetCounter
         text="Gewicht in kg"
         counter={weight.value}
         increaseCounter={weight.increase}
-        descreaseCounter={weight.decrease}
+        decreaseCounter={weight.decrease}
       />
-      <Counter
+      <SetCounter
         text="Wiederh."
         counter={reps.value}
         increaseCounter={reps.increase}
-        descreaseCounter={reps.decrease}
+        decreaseCounter={reps.decrease}
       />
     </div>
   );
