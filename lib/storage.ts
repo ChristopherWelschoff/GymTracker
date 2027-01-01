@@ -39,10 +39,10 @@ export function saveWorkout(newWorkout: Workout) {
 
 export function updatePlan(newPlan: TrainingsPlan) {
   const plans = getPlans();
-  const updatetPlan = plans.map((plan) =>
+  const updatedPlan = plans.map((plan) =>
     plan.id === newPlan.id ? newPlan : plan,
   );
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(updatetPlan));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedPlan));
 }
 
 export function deletePlan(planId: string) {

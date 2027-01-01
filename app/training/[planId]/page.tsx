@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { SetEntry, exercises, Workout } from "@/types/exercise";
 import { useCounter } from "@/hooks/useCounter";
 import SetRow from "@/components/SetRow";
-import { usePlan } from "@/hooks/usePlans";
+import { usePlan } from "@/hooks/usePlan";
 import { useWorkouts } from "@/hooks/useWorkouts";
 import LastSets from "@/components/LastSets";
 import SetEntryCard from "@/components/SetEntryCard";

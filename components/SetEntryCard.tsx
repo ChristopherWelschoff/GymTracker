@@ -20,13 +20,13 @@ export default function SetEntryCard({
         text="Gewicht in kg"
         counter={weight.value}
         increaseCounter={weight.increase}
-        descreaseCounter={weight.decrease}
+        decreaseCounter={weight.decrease}
       />
       <Counter
         text="Wiederh."
         counter={reps.value}
         increaseCounter={reps.increase}
-        descreaseCounter={reps.decrease}
+        decreaseCounter={reps.decrease}
       />
     </div>
   );

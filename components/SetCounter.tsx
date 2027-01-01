@@ -4,14 +4,14 @@ type CounterProps = {
   text: string;
   counter: number;
   increaseCounter: () => void;
-  descreaseCounter: () => void;
+  decreaseCounter: () => void;
 };
 
 export default function Counter({
   text,
   counter,
   increaseCounter,
-  descreaseCounter,
+  decreaseCounter: descreaseCounter,
 }: CounterProps) {
   return (
     <div className="flex items-center justify-between">

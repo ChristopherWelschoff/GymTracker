@@ -5,7 +5,7 @@ import { getPlans } from "@/lib/storage";
 import { TrainingsPlan } from "@/types/exercise";
 import { Dumbbell, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
-import { exercises } from "@/types/exercise";
+import { exercises } from "@/data/exercises";
 import PlanCard from "@/components/PlanCard";
 
 export default function Home() {
