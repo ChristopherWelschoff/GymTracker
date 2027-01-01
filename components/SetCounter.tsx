@@ -1,18 +1,18 @@
 import { Minus, Plus } from "lucide-react";
 
-type CounterProps = {
+type SetCounterProps = {
   text: string;
   counter: number;
   increaseCounter: () => void;
   decreaseCounter: () => void;
 };
 
-export default function Counter({
+export default function SetCounter({
   text,
   counter,
   increaseCounter,
   decreaseCounter,
-}: CounterProps) {
+}: SetCounterProps) {
   return (
     <div className="flex items-center justify-between">
       <span className="text-muted">{text}</span>
