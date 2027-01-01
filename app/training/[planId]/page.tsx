@@ -113,9 +113,9 @@ export default function StartTraining() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-start justify-between pt-6">
+      <div className="pt-6">
         <Header date={new Date()} text={currentExercise?.name} />
-        <p className="text-sm text-muted">
+        <p className="mt-1 text-sm text-muted">
           Übung {currentExerciseIndex + 1} von {plan.exerciseIds.length}
         </p>
       </div>
