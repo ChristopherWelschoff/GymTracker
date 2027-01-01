@@ -1,10 +1,11 @@
-import { X, Trash2, Plus } from "lucide-react";
+import { X, Trash2 } from "lucide-react";
 import Button from "@/components/Button";
 import Header from "./Header";
 import { exercises, TrainingsPlan } from "@/types/exercise";
 import { useState } from "react";
 import { deletePlan, updatePlan } from "@/lib/storage";
 import { useRouter } from "next/navigation";
+import ExerciseRow from "./ExerciseRow";
 
 type EditFormProps = {
   plan: TrainingsPlan;
@@ -76,25 +77,11 @@ export default function EditForm({ plan }: EditFormProps) {
           </div>
 
           <ul className="flex flex-col gap-2">
-            {currentExercises.map((exercise) => (
-              <li
-                key={exercise?.id}
-                className="flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-surface py-1.5 pr-1.5 pl-4"
-              >
-                <div className="min-w-0">
-                  <p className="truncate font-semibold">{exercise?.name}</p>
-                  <p className="text-sm text-muted">{exercise?.muscleGroup}</p>
-                </div>
-                <button
-                  onClick={() => handleRemoveExercise(exercise?.id)}
-                  type="button"
-                  aria-label={`${exercise?.name} entfernen`}
-                  className="flex size-11 shrink-0 items-center justify-center rounded-xl text-muted active:scale-95"
-                >
-                  <X className="size-5" />
-                </button>
-              </li>
-            ))}
+            <ExerciseRow
+              exercises={currentExercises}
+              onExerciseAction={handleRemoveExercise}
+              variant="remove"
+            />
           </ul>
           {isPickerOpen && (
             <div className="flex flex-col gap-3 rounded-2xl border border-border p-3">
@@ -110,27 +97,11 @@ export default function EditForm({ plan }: EditFormProps) {
                 </button>
               </div>
               <ul className="flex flex-col gap-2">
-                {availableExercises.map((exercise) => (
-                  <li
-                    key={exercise.id}
-                    className="flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-surface py-1.5 pr-1.5 pl-4"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate font-semibold">{exercise.name}</p>
-                      <p className="text-sm text-muted">
-                        {exercise.muscleGroup}
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => handleAddExercise(exercise.id)}
-                      type="button"
-                      aria-label={`${exercise.name} hinzufügen`}
-                      className="flex size-11 shrink-0 items-center justify-center rounded-xl text-accent active:scale-95"
-                    >
-                      <Plus className="size-5" />
-                    </button>
-                  </li>
-                ))}
+                <ExerciseRow
+                  exercises={availableExercises}
+                  onExerciseAction={handleAddExercise}
+                  variant="add"
+                />
               </ul>
             </div>
           )}
