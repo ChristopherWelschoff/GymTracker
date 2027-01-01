@@ -3,7 +3,8 @@ import Button from "@/components/Button";
 import Header from "@/components/Header";
 import { Dumbbell, Plus, Check } from "lucide-react";
 import { useState } from "react";
-import { exercises, TrainingsPlan } from "@/types/exercise";
+import { TrainingsPlan } from "@/types/exercise";
+import { exercises } from "@/data/exercises";
 import { savePlan } from "@/lib/storage";
 import { useRouter } from "next/navigation";
 
@@ -12,8 +13,6 @@ export default function NewPlans() {
   const [newPlanTitle, setNewPlanTitle] = useState("");
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [newExercises, setNewExercises] = useState<string[]>([]);
-
-  
 
   function toggleNewExercises(id: string) {
     if (newExercises.includes(id)) {

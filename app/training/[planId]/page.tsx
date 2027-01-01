@@ -1,7 +1,8 @@
 "use client";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { SetEntry, exercises, Workout } from "@/types/exercise";
+import { SetEntry, Workout } from "@/types/exercise";
+import { exercises } from "@/data/exercises";
 import { useCounter } from "@/hooks/useCounter";
 import SetList from "@/components/SetRow";
 import { usePlan } from "@/hooks/usePlan";

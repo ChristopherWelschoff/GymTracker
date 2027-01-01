@@ -1,7 +1,8 @@
 import { X, Trash2 } from "lucide-react";
 import Button from "@/components/Button";
 import Header from "./Header";
-import { exercises, TrainingsPlan } from "@/types/exercise";
+import { TrainingsPlan } from "@/types/exercise";
+import { exercises } from "@/data/exercises";
 import { useState } from "react";
 import { deletePlan, updatePlan } from "@/lib/storage";
 import { useRouter } from "next/navigation";
