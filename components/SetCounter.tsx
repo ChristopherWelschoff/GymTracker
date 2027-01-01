@@ -11,14 +11,14 @@ export default function Counter({
   text,
   counter,
   increaseCounter,
-  decreaseCounter: descreaseCounter,
+  decreaseCounter: decreaseCounter,
 }: CounterProps) {
   return (
     <div className="flex items-center justify-between">
       <span className="text-muted">{text}</span>
       <div className="flex items-center gap-3">
         <button
-          onClick={descreaseCounter}
+          onClick={decreaseCounter}
           className="flex size-11 items-center justify-center rounded-xl bg-border"
         >
           <Minus className="size-5" />
