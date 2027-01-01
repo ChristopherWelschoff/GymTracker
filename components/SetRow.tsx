@@ -6,7 +6,7 @@ type SetListProps = {
   onDelete: (id: string) => void;
 };
 
-export default function SetRow({ sets, onDelete }: SetListProps) {
+export default function SetList({ sets, onDelete }: SetListProps) {
   return (
     <>
       {sets.map((set, index) => (

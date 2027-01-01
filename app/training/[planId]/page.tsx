@@ -3,7 +3,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SetEntry, exercises, Workout } from "@/types/exercise";
 import { useCounter } from "@/hooks/useCounter";
-import SetRow from "@/components/SetRow";
+import SetList from "@/components/SetRow";
 import { usePlan } from "@/hooks/usePlan";
 import { useWorkouts } from "@/hooks/useWorkouts";
 import LastSets from "@/components/LastSets";
@@ -121,7 +121,7 @@ export default function StartTraining() {
 
       <div className="mt-6 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
         <LastSets lastSets={lastSets} />
-        <SetRow sets={currentSets} onDelete={handleDeleteSet} />
+        <SetList sets={currentSets} onDelete={handleDeleteSet} />
 
         <SetEntryCard currentSets={currentSets} weight={weight} reps={reps} />
       </div>
